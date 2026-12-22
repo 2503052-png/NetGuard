@@ -1,0 +1,41 @@
+
+table inet netguard {
+
+    set staff_sessions {
+        type ipv4_addr
+        flags timeout
+        timeout 30m
+    }
+
+    set student_sessions {
+        type ipv4_addr
+        flags timeout
+        timeout 30m
+    }
+
+    set guest_sessions {
+        type ipv4_addr
+        flags timeout
+        timeout 30m
+    }
+
+    chain input {
+
+        type filter hook input priority -10;
+        policy accept;
+
+        iifname "ng-staff-host" ip saddr @staff_sessions tcp dport { 8091, 8092, 8093 } counter accept
+
+        iifname "ng-stu-host" ip saddr @student_sessions tcp dport { 8092, 8093 } counter accept
+
+        iifname "ng-guest-host" ip saddr @guest_sessions tcp dport 8093 counter accept
+
+        iifname {
+            "ng-staff-host",
+            "ng-stu-host",
+            "ng-guest-host",
+            "ng-unk-host"
+        } tcp dport { 8091, 8092, 8093 } counter drop
+
+    }
+}

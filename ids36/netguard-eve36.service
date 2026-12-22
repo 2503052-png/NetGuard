@@ -1,0 +1,28 @@
+[Unit]
+Description=NetGuard Suricata EVE reader
+After=suricata.service
+Wants=suricata.service
+
+[Service]
+User=suricata
+Group=ubuntu
+SupplementaryGroups=suricata
+ExecStart=/usr/bin/python3 -I -B /usr/local/lib/netguard36/sensor.py
+Restart=on-failure
+RestartSec=5
+StateDirectory=netguard36
+StateDirectoryMode=0750
+UMask=0027
+ProtectSystem=strict
+ProtectHome=true
+ReadOnlyPaths=/var/log/suricata
+PrivateTmp=true
+PrivateDevices=true
+PrivateNetwork=true
+CapabilityBoundingSet=
+NoNewPrivileges=true
+RestrictAddressFamilies=AF_UNIX
+LimitCORE=0
+
+[Install]
+WantedBy=multi-user.target

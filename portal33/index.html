@@ -1,0 +1,24 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Student access · NetGuard</title><link rel="stylesheet" href="/ui.css"><script defer src="/ui.js"></script></head>
+<body><header><div class="brand"><svg width="35" height="40" viewBox="0 0 36 40" aria-hidden="true"><path d="M18 2 33 7V18Q33 29 18 38Q3 29 3 18V7Z M11 24V13L25 25V13" stroke="currentColor" fill="none" stroke-width="3" stroke-linejoin="round"/></svg>NetGuard</div><span class="label">Student network</span></header>
+<main><section class="intro"><div class="art" aria-hidden="true">
+<svg viewBox="0 0 380 174"><g fill="none" stroke="#297274" stroke-width="1.4"><path d="M4 105H58L107 56H154M34 150H93L127 116H151M348 24H281L256 49H222M380 86H226M355 145H288L250 107H222M57 17H104L140 53"/><circle cx="191" cy="84" r="82" stroke-dasharray="2 7"/><circle cx="191" cy="84" r="65" stroke-opacity=".5"/></g>
+<g fill="#54eac8"><circle cx="58" cy="105" r="4"/><circle cx="93" cy="150" r="4"/><circle cx="281" cy="24" r="4"/><circle cx="288" cy="145" r="4"/><circle cx="339" cy="86" r="4"/><circle cx="104" cy="17" r="4"/></g>
+<path fill="#103e41" stroke="#55edcc" stroke-width="3" d="M191 26L238 42V78Q238 113 191 142Q144 113 144 78V42Z"/><path d="M170 82L185 97L214 67" fill="none" stroke="#55edcc" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+<small>NETGUARD NAC</small><h1>Campus network<br>access</h1><p>Sign in from your registered student device to use the student and guest resources.</p>
+<div class="device"><span></span>Student-PC <b>10.77.20.10</b></div></section>
+<section class="card">
+<form id="login" method="post" autocomplete="off">
+<h2>Sign in</h2><p>Use your network account.</p>
+<label for="name">Username</label><input id="name" placeholder="Student username" required maxlength="28" spellcheck="false" autocapitalize="off" autocomplete="username">
+<label for="password">Password</label><div class="secret"><input type="password" id="password" required maxlength="72" autocomplete="current-password"><button type="button" id="show">Show</button></div>
+<button class="primary" id="submit">Connect to network</button>
+<p class="hint">Your device is checked automatically.</p>
+</form>
+<div hidden id="access"><small id="state">CONNECTED</small><h2>Student access</h2><p id="account"></p>
+<div id="clock">01:00</div><p class="hint">Time remaining</p>
+<ul><li>Student resources <b>8092</b></li><li>Guest resources <b>8093</b></li></ul>
+<button id="logout" class="primary">Sign out</button>
+</div>
+<p role="status" id="notice"></p>
+</section></main>
+<footer>NetGuard &nbsp; / &nbsp; University lab <span>Student portal · v0.33</span></footer></body></html>
